@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header" aria-label="QGX brand">
+    <div class="logo">QGX</div>
+    <p class="tag">Dashboard</p>
+  </header>
+
+  <main class="container">
+    <div class="shell">
+      <aside class="sidebar" aria-label="User sidebar">
+        <div class="profile">
+          <div class="avatar" id="avatar">U</div>
+          <div class="userid" id="user-id">@guest</div>
+        </div>
+        <nav class="menu">
+          <a class="menu-item" href="created-history.html">Created History</a>
+          <a class="menu-item" href="attempted-tests.html">Attempted Tests</a>
+        </nav>
+      </aside>
+
+      <section class="content" aria-labelledby="dash-title">
+        <div class="card">
+          <h2 id="dash-title">Dashboard</h2>
+          <p class="muted">Choose an option to proceed.</p>
+          <div class="actions">
+            <a class="btn primary large" href="create.html">Create</a>
+            <a class="btn success large" href="enter-code.html">Enter Code</a>
+          </div>
+          <p style="margin-top:16px"><a class="link" href="index.html">Log out</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <small>Demo UI — Add auth + protected routing in backend later.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

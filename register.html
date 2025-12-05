@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Register</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header" aria-label="QGX brand">
+    <div class="logo">QGX</div>
+    <p class="tag">Create your account</p>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="register-title">
+      <h2 id="register-title">Register</h2>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="reg-username">Username</label>
+          <input id="reg-username" name="username" type="text" required placeholder="Choose a username" />
+          <small class="error" data-for="reg-username"></small>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" required minlength="6" placeholder="Create a password" />
+          <small class="error" data-for="reg-password"></small>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email (Gmail)</label>
+          <input id="reg-email" name="email" type="email" required placeholder="you@gmail.com" pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" />
+          <small class="error" data-for="reg-email"></small>
+        </div>
+        <div class="field">
+          <label for="reg-phone">Phone Number</label>
+          <input id="reg-phone" name="phone" type="tel" required placeholder="e.g., 9876543210" pattern="^[0-9]{10}$" />
+          <small class="error" data-for="reg-phone"></small>
+        </div>
+        <button type="submit" class="btn success">Create Account</button>
+        <p class="muted">Already registered? <a href="index.html" class="link">Back to login</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <small>Demo UI — Hook up to your backend later.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

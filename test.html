@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Test</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="test-body">
+  <div class="test-layout">
+    <aside class="test-nav" aria-label="Question navigation">
+      <header class="nav-head">
+        <div class="logo small">QGX</div>
+        <h1 class="nav-title">Test</h1>
+        <div id="test-id" class="muted tiny"></div>
+      </header>
+      <div id="nav-questions" class="nav-questions" role="list"></div>
+      <footer class="nav-foot">
+        <button id="submit-test" class="btn danger" type="button">Submit Answers</button>
+        <p class="muted tiny" id="progress-line"></p>
+        <p><a href="dashboard.html" class="link tiny">Exit</a></p>
+      </footer>
+    </aside>
+    <main class="test-main" id="test-main">
+      <section id="question-container" class="question-card" aria-live="polite"></section>
+      <div class="pager-bar">
+        <button id="prev-btn" class="btn" type="button">Previous</button>
+        <button id="next-btn" class="btn" type="button">Next</button>
+      </div>
+      <div id="submit-result" class="submit-result" hidden></div>
+    </main>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

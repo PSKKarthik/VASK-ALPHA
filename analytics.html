@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QGX Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .grid-analytics{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); margin-bottom:24px}
+    .card-anal{background:#141420; border:1px solid #2a2a36; padding:16px; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,.35)}
+    .card-anal h3{margin:0 0 12px; font-size:16px}
+    .stats{list-style:none; margin:0; padding:0; font-size:13px}
+    .stats li{margin:4px 0;}
+    .diff-table{width:100%; border-collapse:collapse; font-size:13px}
+    .diff-table th,.diff-table td{padding:6px 8px; border:1px solid #2a2a36; text-align:left}
+    .anal-q{margin-bottom:18px; padding:12px; border:1px solid #2a2a36; border-radius:10px; background:#181828}
+    .anal-q-head{display:flex; gap:10px; align-items:center; font-size:12px; margin-bottom:6px}
+    .anal-q-text{font-size:14px; margin-bottom:8px}
+    .anal-opts{list-style:none; margin:0; padding:0; font-size:13px}
+    .anal-opts li{padding:4px 6px; margin:3px 0; background:#202030; border-radius:6px;}
+    .anal-opts li.correct{background:#163f2e; border:1px solid #2cffa2}
+    .anal-opts li.chosen:not(.correct){background:#3a1d2b; border:1px solid #ff2c6f}
+    @media (max-width:600px){ .grid-analytics{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="layout" style="max-width:1000px; margin:40px auto; padding:0 20px">
+    <h1 style="margin-top:0">Exam Analytics</h1>
+    <div id="analytics-root" class="analytics-root"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

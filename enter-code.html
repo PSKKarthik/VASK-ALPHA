@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Enter Code</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header" aria-label="QGX brand">
+    <div class="logo">QGX</div>
+    <p class="tag">Enter Code</p>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="code-title">
+      <h2 id="code-title">Enter Code or Test Name</h2>
+      <form id="enterCodeForm" novalidate>
+        <div class="field">
+          <label for="code-input">Code or Test Name</label>
+          <input id="code-input" name="code" type="text" required placeholder="Enter test code or name" minlength="4" />
+          <small class="muted">Enter either the test code (e.g., ABC-123) or the test name</small>
+          <small class="error" data-for="code-input"></small>
+        </div>
+        <button type="submit" class="btn primary">Start Test</button>
+        <p class="muted"><a class="link" href="dashboard.html">Back to dashboard</a></p>
+      </form>
+
+      <div id="attempt-actions" class="finalize-row" hidden>
+        <span id="attempt-score" class="muted" style="margin-left:8px"></span>
+      </div>
+
+      <div id="attempt" class="preview" hidden>
+        <div class="preview-head">
+          <h3>Attempt</h3>
+          <div class="preview-actions">
+            <span class="muted">Questions: <strong id="att-count">0</strong></span>
+          </div>
+        </div>
+        <div id="att-list" class="preview-grid"></div>
+      </div>
+
+      <div id="test-result" class="preview" hidden>
+        <div class="preview-head">
+          <h3>Test</h3>
+          <div class="preview-actions">
+            <span class="muted">Questions: <strong id="tr-count">0</strong></span>
+            <span class="muted">Easy/Med/Hard: <strong id="tr-dist">0/0/0</strong></span>
+          </div>
+        </div>
+        <div id="tr-meta" class="muted" style="margin-bottom:8px"></div>
+        <div id="tr-list" class="preview-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <small>Demo UI — Validate and process code in backend later.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

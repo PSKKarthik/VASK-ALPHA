@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Attempted Tests</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header" aria-label="QGX brand">
+    <div class="logo">QGX</div>
+    <p class="tag">Attempted Tests</p>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="attempted-title">
+      <h2 id="attempted-title">Attempted Tests History</h2>
+      <p class="muted">View all tests you've attempted with scores and analytics</p>
+
+      <div class="field" style="margin-bottom: 16px;">
+        <input id="attempted-search" type="text" placeholder="Search by test name, ID, or score..." style="width: 100%;" />
+      </div>
+
+      <div id="attempted-root" class="preview">
+        <div id="attempted-list" class="preview-grid" aria-live="polite"></div>
+      </div>
+
+      <p style="margin-top:16px"><a class="link" href="dashboard.html">Back to dashboard</a></p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <small>View your test attempts and performance</small>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>

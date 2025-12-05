@@ -1,0 +1,387 @@
+QGX Project Status Log
+Date: 2025-11-18
+
+Simple Overview:
+This is a dark themed prototype for a QGX exam/question system. It currently has basic pages and demo-only behavior. No real backend yet.
+
+How It Was Built (so far):
+1. Made login page with black theme, big QGX logo, simple validation.
+2. Split registration into its own page with username, password, Gmail-only email, phone number.
+3. Added forgot password page (just checks Gmail format and shows a demo message).
+4. After login it redirects to a dashboard page.
+5. Added buttons on dashboard: Create and Enter Code.
+6. Added sidebar with profile initial and user id (@username) and a History page link.
+7. Created History page (placeholder list for future items).
+8. Built a chatbot-style interface on Create page with multiple input types and attachments (prompt, text, word, image, url, pdf). All responses are demo.
+9. Added question generation options (difficulty counts, total count, advanced settings) then removed them completely on request to simplify.
+10. Emptied Create page and later restyled it so it matches theme and only shows a blank card with a Back button.
+11. Cleaned up unused CSS and JavaScript tied to removed question options.
+
+Current Pages:
+- index.html (login)
+- register.html
+- forgot-password.html
+- dashboard.html (with sidebar + History link)
+- create.html (blank themed page with back button)
+- enter-code.html (demo form)
+- history.html (placeholder content)
+- styles.css (global dark theme styles)
+- script.js (demo logic and validation)
+
+Removed / Deprecated:
+- Question options (difficulty, total, advanced settings) removed from Create page.
+- Chatbot UI removed from Create page (page is blank for now).
+
+What Works:
+- Login stores username locally (localStorage) and shows it in sidebar.
+- Navigation between pages.
+- Basic form validations (Gmail check, phone digits, code length, etc.).
+- Demo toasts for user feedback.
+
+What Does Not Exist Yet:
+- Real backend (no database, no API calls).
+- Actual authentication (no password hashing or sessions, only localStorage).
+- Real question generation or history persistence.
+- File upload handling on server (attachments are just shown, not processed).
+
+Next Possible Steps:
+- Add a logout button that clears localStorage and protects dashboard if user missing.
+- Introduce a small backend (Node.js or Python Flask) for auth and question generation.
+- Store history of user actions (e.g., generated sets) and show them on History page.
+- Add responsive sidebar toggle for mobile.
+- Rebuild Create page features when backend is ready.
+
+Simple Summary:
+The project is a front-end prototype with dark styling and placeholder logic. It is ready for backend integration and feature expansion. Create page is intentionally blank. History is a placeholder. All data is temporary.
+
+(End of entry. Update this file whenever significant changes are made.)
+
+---
+Date: 2025-11-18 (later update)
+
+Update Summary:
+- Rebuilt the Create page with content inputs (Prompt/Text/Word/URL/Image/PDF/Video link), generation controls (total or per-difficulty), a preview box with difficulty color tags, selection of questions, and test finalization.
+- Finalization saves a Test ID and selected questions to localStorage (`qgx_tests`) for demo persistence.
+
+Notes:
+- All content processing (OCR/transcription/analysis) is still demo-only on the front end.
+- Difficulty assignment is simulated; backend/LLM integration is needed for real generation.
+- Enter Code page can later be wired to look up Test IDs from localStorage or an API.
+
+---
+Date: 2025-11-18 (bot working update)
+
+Update Summary:
+- Made the Create page "bot" generate questions on the client without a backend.
+- It extracts simple keywords from the provided text and uses templates to create Easy/Medium/Hard questions.
+- Distribution (total vs per-difficulty) is honored. Results appear in Preview for selection.
+- Finalize now also shows Copy Code and an Open-in-Enter-Code link with the Test ID.
+- Enter Code auto-loads a test when opened with `?id=TESTID`.
+
+Notes:
+- URL/Image/PDF/Video inputs still rely on user-provided text/descriptions for best results (no OCR/transcription yet).
+- For real content analysis (OCR, PDF parsing, web fetch, transcription, LLM generation), a backend service is recommended.
+
+---
+Date: 2025-11-18 (Flask backend scaffold)
+
+Update Summary:
+- Added `backend/app.py` Flask API with endpoints:
+  - `GET /api/health` — health check
+  - `POST /api/generate` — accepts JSON or multipart (files) to handle input types: prompt/text/word/url/image/pdf/video.
+- Capabilities:
+  - URL fetch + text extraction via `requests` + `BeautifulSoup` (lxml)
+  - PDF text extraction via `PyMuPDF` (fitz)
+  - Image OCR via `pytesseract` + `Pillow` (if installed; otherwise graceful notice)
+  - LLM generation via OpenAI if `OPENAI_API_KEY` is set; otherwise falls back to keyword-based local generation.
+- CORS enabled for cross-origin calls from the static site (8080 -> 5000).
+- Frontend now attempts backend on Generate and falls back to local generation if API is unavailable.
+
+Run Backend (Windows PowerShell):
+1) Create venv and install deps
+	python -m venv .venv
+	.\.venv\Scripts\Activate.ps1
+	pip install -r backend\requirements.txt
+
+2) Set OpenAI (optional) and run Flask
+	$env:OPENAI_API_KEY = "<your_key>"   # optional
+	python backend\app.py                  # serves on http://localhost:5000
+
+3) Frontend (already running on 8080)
+	python -m http.server 8080
+	# Visit http://localhost:8080/create.html
+
+Notes:
+- For OCR, install Tesseract separately and ensure it's on PATH.
+- PyMuPDF handles PDFs without extra system dependencies.
+
+---
+Date: 2025-11-18 (MCQ + Attempt mode)
+
+Update Summary:
+- Switched generated questions to MCQ format (4 options + correct index) across Create and Enter Code views.
+- Enter Code now shows a full test view (with difficulty distribution) and an Attempt view that hides answers.
+- Implemented Attempt mode: renders MCQs with radio choices, Submit computes score and marks selections, Reset clears state.
+- Finalization on Create provides Copy Code and deep link to open Enter Code with the Test ID.
+
+Notes:
+- Attempt mode initially allowed showing answers; this was later removed (see next entry).
+
+---
+Date: 2025-11-18 (no answer reveal)
+
+Update Summary:
+- Removed the "Show Correct Answers" control from the Attempt view to prevent revealing answers.
+- Adjusted grading so a wrong selection only marks the chosen option as wrong; it no longer highlights the correct option.
+- Kept scoring feedback (e.g., "Score: X / N").
+
+Files Touched:
+- enter-code.html — removed the toggle button.
+- script.js — removed toggle logic, updated grading logic, preserved hidden answers behavior.
+
+Next Steps:
+- Optional: add per-question review after submission without revealing exact answers.
+- Optional: export/print test and attempt summary.
+---
+Date: 2025-11-20 (Test Environment Overhaul)
+
+Update Summary:
+- Added `test.html` providing a dedicated test environment separate from Enter Code page.
+- Each question now displays on its own "sub-page" (single-question view) with Next/Previous navigation.
+- Implemented a fixed navigation sidebar listing all question numbers with active, answered, and unanswered visual states.
+- Added dynamic progress indicator (Answered X / Total) and a Submit Answers button saving attempt data under `qgx_attempts` in localStorage.
+- Redirect flow: entering a valid test code on `enter-code.html` now routes directly to `test.html?id=CODE`.
+
+Technical Changes:
+- `test.html`: new page scaffold (sidebar, question container, pager, submit panel).
+- `styles.css`: appended responsive styles for test layout (.test-layout, .qnav, .question-card, .options, etc.).
+- `script.js`: added test runtime module (load record, render nav & question, track answers array, store attempt on submit, update progress line).
+- Removed older inline attempt logic from Enter Code in favor of dedicated test page.
+
+Design Notes:
+- Navigation uses color/state differences (unanswered outlined, answered filled, active highlighted).
+- Responsive fallback collapses layout for smaller viewports; sidebar becomes top section.
+- Per-question rendering re-renders only affected DOM nodes for minimal repaint.
+
+Data Model Updates:
+- Attempts stored as: `{ id, answers:[..], answered:<count>, total:<count>, submittedAt:<ISO> }` keyed by test id in `qgx_attempts`.
+- Tests still reside in `qgx_tests` unchanged.
+
+---
+Date: 2025-11-20 (Enter Code Simplification)
+
+Update Summary:
+- Removed "Submit Answers" and "Reset" buttons from `enter-code.html` attempt actions to convert the page into a pure code entry + redirect mechanism.
+- Cleaned any residual references from scripts (no dangling IDs or event handlers).
+
+Rationale:
+- Avoid duplicated logic; centralize all attempt/test-taking UX inside the new `test.html` environment.
+
+Next Steps:
+- Implement real scoring in test environment (compare selections vs `q.answer`).
+- Add timer and autosave draft answers periodically.
+- Provide review screen post-submission with summary stats (difficulty breakdown, unanswered list).
+- Integrate backend persistence/API for tests and attempts (replace localStorage).
+- Accessibility audit (focus management, ARIA roles for navigation buttons and question list).
+
+Current Architecture Snapshot:
+- Pages: login, register, forgot-password, dashboard, create, enter-code (redirect only), test, history (placeholder).
+- Storage: localStorage (`qgx_user`, `qgx_tests`, `qgx_attempts`).
+- Backend: Flask API (content extraction + optional generation) running separately.
+
+Status Summary:
+Prototype now supports full test-taking flow with individual question navigation and attempt recording. Ready for scoring logic & persistence enhancements.
+
+---
+Date: 2025-11-21 (Major Feature Expansion)
+
+Update Summary:
+
+1. Real-Time Chatbot Integration:
+- Enhanced chatbot on Create page to use backend-first generation with fallback to local keyword-based generation.
+- Backend generates 6 questions per batch using contextual sentence-based stems from extracted content.
+- Added YouTube transcript extraction support via youtube-transcript-api.
+- Improved keyword extraction and short-content fallback handling.
+
+2. Analytics System:
+- Created comprehensive `analytics.html` page with:
+  - Summary statistics (total questions, correct answers, accuracy percentage)
+  - Difficulty breakdown table with counts and accuracy per level
+  - Interactive bar chart for difficulty distribution (Canvas-based)
+  - Cumulative attempts trend line chart showing accuracy over time
+  - Per-question timing tracking with fastest/slowest question display
+  - Detailed per-question review showing user answers vs correct answers
+- Added per-question time tracking in test environment:
+  - Captures enter timestamp for each question
+  - Accumulates time spent on navigation
+  - Stores timing data (0.1s precision) with each attempt
+  - Calculates average time per question
+
+3. Test Name System:
+- Added optional test name field to Create page (max 50 characters)
+- Validates uniqueness of test names (case-insensitive)
+- Stores name-to-ID mapping in `qgx_test_names` localStorage
+- Enter Code page now accepts both test names and codes
+- Test name resolution: checks direct ID match first, then name lookup
+- Display enhancements:
+  - Test page shows "Test Name (ID: CODE)" format
+  - Analytics page updates header with test name
+  - Created History shows test names prominently
+
+4. Created History Page:
+- New `created-history.html` page listing all created tests
+- Added to dashboard sidebar navigation
+- Features:
+  - Test cards showing name, ID, question count, creation date/time
+  - "Take Test" and "View Details" buttons
+  - Expandable details showing source type, difficulty breakdown, source summary
+  - Real-time search by name, ID, or date
+  - Sorted by creation date (newest first)
+  - Draft badge for tests saved without finalization
+  - Empty state handling
+
+5. Save Draft Feature:
+- Added "Save Draft" button in Create page preview section
+- Appears after preview generation, next to "Clear Selection"
+- Saves all generated questions without requiring selection
+- Marks tests with `isDraft: true` flag
+- Shows success message with checkmark for 3 seconds
+- Validates test name uniqueness before saving
+- Drafts display with orange "DRAFT" badge in Created History
+
+6. Attempted Tests Page:
+- New `attempted-tests.html` page showing all test attempts
+- Added to dashboard sidebar navigation
+- Features:
+  - Attempt cards with color-coded scores (green ≥80%, yellow ≥60%, red <60%)
+  - Displays: test name, score percentage, attempt number, duration, avg time/question
+  - "View Analytics" and "Retake Test" buttons
+  - Real-time search by test name, ID, score, or date
+  - Sorted by submission date (newest first)
+  - Tracks multiple attempts per test
+  - Empty state handling
+
+7. Project Startup Automation:
+- Created `start.ps1` PowerShell script for one-command startup
+- Launches Flask backend (port 5000) and frontend HTTP server (port 8000) as background jobs
+- Monitors job status and provides cleanup on exit
+- Simplified development workflow
+
+8. History Page Cleanup:
+- Completely removed old `history.html` file (replaced by Created History and Attempted Tests)
+- Removed History navigation link from dashboard sidebar
+- Cleaned up empty navigation menu container
+
+Technical Changes:
+- Multiple attempts now stored as arrays per test ID in `qgx_attempts`
+- Test records include optional `name` field and `isDraft` flag
+- New localStorage key: `qgx_test_names` for name-to-ID mapping
+- Backend dependencies updated: added youtube-transcript-api==0.6.2
+- Enhanced backend MCQ generation with contextual sentence extraction
+- Canvas-based chart rendering for analytics visualizations
+- Per-question timing with millisecond precision stored in attempts
+
+Data Model Updates:
+- Test record: `{ id, name, isDraft, createdAt, source, format, questions }`
+- Attempt record: `{ id, answers, answered, correct, total, score, percent, startedAt, durationSeconds, submittedAt, questionTimes, avgQuestionTimeSeconds }`
+- Name mapping: `{ "test name (lowercase)": "TEST-ID" }`
+
+Architecture Improvements:
+- Backend-first generation with graceful fallback
+- Modular page structure (Created History, Attempted Tests separate from dashboard)
+- Search functionality across multiple pages
+- Comprehensive analytics with multiple visualization types
+- Draft saving for work-in-progress tests
+- Unique test naming system with dual access methods
+
+Current Pages:
+- index.html (login)
+- register.html
+- forgot-password.html
+- dashboard.html (with sidebar: Created History, Attempted Tests)
+- create.html (multi-input generation with preview, Save Draft, and Finalize)
+- enter-code.html (accepts name or code, redirects to test)
+- test.html (single-question navigation with timing)
+- analytics.html (comprehensive performance analysis with charts)
+- created-history.html (all created tests with search and details)
+- attempted-tests.html (all attempts with scores and search)
+- chatbot.html (real-time question generation interface)
+- styles.css (global dark theme)
+- script.js (unified logic for all pages)
+
+Status Summary:
+Fully functional exam platform with real-time generation, comprehensive analytics, test management, attempt tracking, and dual access via names/codes. Backend integration complete with YouTube support and contextual MCQ generation. Ready for production deployment with database migration and authentication system.
+
+---
+Date: 2025-11-22 (UI/UX Enhancements)
+
+Update Summary:
+
+1. Create Page Layout Improvements:
+- Repositioned test name input field to the very top of the form, above the input type selector
+- Improved visual hierarchy: Test Name → Input Type → Content Input → Generation Options → Preview
+- Enhanced user flow by collecting test name first before content selection
+
+2. Preview Modal Conversion:
+- Converted inline preview section to modal popup window
+- Preview now appears as an overlay dialog instead of inline content
+- Features:
+  - Modal header with "Generated Questions Preview" title and close button (×)
+  - Scrollable modal body for question list with difficulty badges
+  - Modal footer with action buttons: Clear Selection, Save Draft, Finalize Test
+  - Backdrop blur effect with click-to-dismiss functionality
+  - Responsive design maintaining consistency with dark theme
+- Benefits:
+  - Cleaner Create page interface
+  - Better focus on preview content
+  - Consistent modal pattern across application
+  - Improved mobile experience with dedicated preview space
+
+3. Created History Question Preview:
+- Added "View Questions" button as primary action on each test card
+- Implemented question preview modal showing complete test details without taking the test
+- Features:
+  - Modal displays all questions from the test in scrollable list
+  - Each question shows:
+    - Question number and difficulty badge (Easy/Medium/Hard with color coding)
+    - Complete question text
+    - All four options (A, B, C, D)
+    - Correct answer indicator showing which option is correct
+  - Modal header shows test name with close button (×)
+  - Modal footer displays statistics:
+    - Total question count
+    - Difficulty breakdown (Easy/Medium/Hard counts)
+  - Close via × button, Done button, or backdrop click
+- Button layout on test cards: "View Questions" (primary blue), "Take Test", "Details"
+- Provides full test preview functionality for test creators to review their questions
+
+Technical Implementation:
+- Modal system uses CSS classes (.preview-modal, .active) for show/hide
+- showQuestionPreview(testId) function retrieves test data and renders questions
+- Event delegation for dynamic button clicks on test cards
+- Maintains consistency with existing modal patterns (preview modal in Create page)
+- Scrollable modal body handles tests with many questions
+
+User Experience Improvements:
+- Test creators can now review all questions and correct answers before sharing
+- No need to take the test to see question details
+- Quick verification of question quality and difficulty distribution
+- Seamless workflow: Create → Save → View in History → Preview Questions
+- Enhanced test management with visual confirmation of content
+
+CSS Enhancements:
+- Modal backdrop with rgba blur effect
+- Smooth transitions for modal open/close
+- Responsive modal sizing (90% width on mobile, 800px max on desktop)
+- Color-coded difficulty badges consistent across all pages
+- Correct answer highlighting in green with checkmark icon
+- Scrollable content area with custom scrollbar styling
+
+Data Flow:
+- Created History loads tests from localStorage (qgx_tests)
+- Question preview modal accesses full test record including all questions
+- Modal renders MCQ format with options and correct answer index
+- Statistics calculated dynamically from question array
+
+Status Summary:
+Complete exam platform with enhanced UI/UX featuring modal-based previews, top-positioned test naming, and comprehensive question preview system in Created History. All core functionality implemented: creation, management, preview, taking, and analytics. Modal patterns consistent across application. Ready for user testing and feedback.

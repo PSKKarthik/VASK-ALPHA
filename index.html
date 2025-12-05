@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QGX | Login & Registration</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header" aria-label="QGX brand">
+    <div class="logo">QGX</div>
+    <p class="tag">Secure Access Portal</p>
+  </header>
+
+  <main class="container">
+    <!-- Login Section -->
+    <section id="login" class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Login</h2>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" required placeholder="Enter your username" />
+          <small class="error" data-for="login-username"></small>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required placeholder="Enter your password" />
+          <small class="error" data-for="login-password"></small>
+        </div>
+        <button type="submit" class="btn primary">Sign In</button>
+        <p class="muted">Don’t have an account? <a href="register.html" class="link">Register here</a></p>
+        <p class="muted"><a href="forgot-password.html" class="link">Forgot your password?</a></p>
+      </form>
+    </section>
+
+    <!-- Big symbol below the login section -->
+    <div class="separator-logo" aria-hidden="true">QGX</div>
+  </main>
+
+  <footer class="page-footer">
+    <small>Demo UI — Hook up to your backend later.</small>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
